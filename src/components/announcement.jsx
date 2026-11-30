@@ -586,7 +586,7 @@ const Announcement = ({ currentLanguage = "km" }) => { // Add language prop
                                 {isExpanded ? (
                                   <>
                                     <svg
-                                      className="w-4 h-4 mr-2"
+                                      className="w-4 h-4 mr-2 cursor-pointer"
                                       fill="none"
                                       stroke="currentColor"
                                       viewBox="0 0 24 24"
@@ -603,7 +603,7 @@ const Announcement = ({ currentLanguage = "km" }) => { // Add language prop
                                 ) : (
                                   <>
                                     <svg
-                                      className="w-4 h-4 mr-2"
+                                      className="w-4 h-4 mr-2 cursor-pointer"
                                       fill="none"
                                       stroke="currentColor"
                                       viewBox="0 0 24 24"

@@ -1,9 +1,10 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
 import ContactForm from "../components/contact_form";
 import { useLanguage } from "../contexts/LanguageContext";
 import TelegramQR from "../images/Telegram.png";
+import ScrollToTopButton from "../contexts/scrollTop";
 
 const AnimatedSection = ({ children, id, className = "" }) => {
   const [ref, inView] = useInView({
@@ -17,7 +18,7 @@ const AnimatedSection = ({ children, id, className = "" }) => {
       ref={ref}
       initial={{ opacity: 0, y: 32 }}
       animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-      transition={{ duration: 0.65, ease: "easeOut" }}
+      transition={{ duration: 1, ease: "easeOut" }}
       className={className}
     >
       {children}
@@ -25,10 +26,23 @@ const AnimatedSection = ({ children, id, className = "" }) => {
   );
 };
 
+
 const ContactUs = () => {
   const { currentLanguage } = useLanguage();
   const isEn = currentLanguage === "en";
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.pageYOffset > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
 
+    window.addEventListener('scroll', toggleVisibility);
+    return () => window.removeEventListener('scroll', toggleVisibility);
+  }, []);
   useEffect(() => {
     if (currentLanguage === "km") {
       document.body.style.fontFamily = "'Battambang', 'Khmer OS', system-ui, sans-serif";
@@ -57,7 +71,7 @@ const ContactUs = () => {
   }, []);
 
   return (
-   <div className="pt-8 sm:pt-8 overflow-x-hidden bg-gradient-to-br from-sky-200 via-white to-blue-50/80">
+   <div className="pt-14 sm:pt-12 overflow-x-hidden bg-gradient-to-br from-sky-200 via-white to-blue-50/80 overflow-hidden">
   <AnimatedSection
     id="contact"
     className="relative min-h-[calc(100vh-4rem)] flex flex-col justify-center py-14 sm:py-20 lg:py-24 2xl:py-32 bg-gradient-to-br from-sky-90 via-white to-blue-20/90 text-slate-900 overflow-hidden"
@@ -284,8 +298,12 @@ style={{
             </div>
           </div>
         </div>
+        
       </AnimatedSection>
+     <ScrollToTopButton isVisible={isVisible} />
     </div>
+    
+
   );
 };
 

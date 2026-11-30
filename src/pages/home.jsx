@@ -563,8 +563,8 @@ const Home = () => {
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                 {currentLanguage === "en"
-                  ? "Our Medical Services"
-                  : "សេវាកម្មវេជ្ជសាស្ត្ររបស់យើង"}
+                  ? "Medical Services"
+                  : "សេវាកម្មវេជ្ជសាស្ត្រ"}
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 {currentLanguage === "en"
@@ -653,7 +653,7 @@ const Home = () => {
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
                 {currentLanguage === "en"
                   ? "Medical Departments"
-                  : "នាយកដ្ឋានវេជ្ជសាស្ត្រ"}
+                  : "ផ្នែកវេជ្ជសាស្ត្រ"}
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 {currentLanguage === "en"
@@ -718,7 +718,7 @@ const Home = () => {
                   onClick={handleViewAllDepartments}
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 mx-auto shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-xl font-semibold text-lg flex items-center gap-3 mx-auto shadow-lg hover:shadow-xl transition-all duration-300 cursor-pointer"
                 >
                   <span>
                     {currentLanguage === "en"

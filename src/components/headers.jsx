@@ -222,7 +222,7 @@ const Header = () => {
      {name: "Mammography", href: "#mammography"},
       { name: "Ultrasound", href: "#ultrasound" },
       { name: "C-Arm Machine", href: "#c-arm" },
-       { name: "Laboratory Tests", href: "#lab" },
+       { name: "Laboratory Tests", href: "/labo" },
 
     ],
     km: [
@@ -232,7 +232,7 @@ const Header = () => {
       { name: "ម៉ាម៉ូក្រាប់", href: "#mammography" },
       { name: "អ៊ុលត្រាសោន", href: "#ultrasound" },
       { name: "ម៉ាស៊ីន C-Arm", href: "#c-arm" },
-      { name: "មន្ទីរពិសោធន៍", href: "#lab" },
+      { name: "មន្ទីរពិសោធន៍", href: "/labo" },
     ],
   };
 

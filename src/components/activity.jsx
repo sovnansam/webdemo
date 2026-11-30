@@ -575,7 +575,7 @@ const ActivityRCP = ({ currentLanguage = "km" }) => {
                       <div className="mt-6 flex justify-end">
                         <button
                           onClick={handleCloseDetailCard}
-                          className="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-5 rounded-lg text-sm font-medium transition-colors"
+                          className="bg-gray-100 hover:bg-gray-200 text-gray-800 py-2 px-5 rounded-lg text-sm font-medium transition-colors cursor-pointer transform hover:scale-105 shadow hover:shadow-md flex items-center gap-2"
                         >
                           {currentLanguage === "en" ? "Show Less" : "បង្ហាញតិច"}
                         </button>
@@ -593,7 +593,7 @@ const ActivityRCP = ({ currentLanguage = "km" }) => {
               onClick={() => {
                 window.location.href = "/activity";
               }}
-              className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 shadow hover:shadow-md"
+              className="bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg text-sm font-medium transition-all duration-200 transform hover:scale-105 shadow hover:shadow-md cursor-pointer"
             >
               {currentLanguage === "en" ? "View All Activities" : "មើលសកម្មភាពទាំងអស់"}
             </button>

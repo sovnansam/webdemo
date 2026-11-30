@@ -288,46 +288,17 @@ const Footer = () => {
         </section>
 
         {/* Bottom Footer */}
-        <div className="relative z-10 bg-gray-800 bg-opacity-90 py-6">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-              <div>
-                <p className="text-gray-400 text-sm md:text-base text-center md:text-left">
-                  © {new Date().getFullYear()} Khmer Soviet Friendship Hospital.{" "}
-                  {currentLanguage === "en"
-                    ? "All rights reserved."
-                    : "រក្សាសិទ្ធិគ្រប់យ៉ាង។"}
-                </p>
-              </div>
-              <div className="flex flex-wrap justify-center gap-4 md:gap-6">
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-white text-xs md:text-sm transition-colors"
-                >
-                  {currentLanguage === "en"
-                    ? "Privacy Policy"
-                    : "គោលការណ៍ភាពឯកជន"}
-                </a>
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-white text-xs md:text-sm transition-colors"
-                >
-                  {currentLanguage === "en"
-                    ? "Terms of Service"
-                    : "លក្ខខណ្ឌសេវា"}
-                </a>
-                <a
-                  href="#"
-                  className="text-gray-400 hover:text-white text-xs md:text-sm transition-colors"
-                >
-                  {currentLanguage === "en"
-                    ? "Accessibility"
-                    : "ភាពងាយស្រួលចូលប្រើ"}
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
+        {/* Footer Copyright */}
+<div className="relative z-10 bg-slate-900 border-t border-white/10 py-5 sm:py-6">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <p className="text-sm sm:text-base text-slate-300 text-center leading-relaxed">
+      © {new Date().getFullYear()} Khmer Soviet Friendship Hospital.{" "}
+      {currentLanguage === "en"
+        ? "All rights reserved."
+        : "រក្សាសិទ្ធិគ្រប់យ៉ាង។"}
+    </p>
+  </div>
+</div>
       </div>
     </footer>
   );

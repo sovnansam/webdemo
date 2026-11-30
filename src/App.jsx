@@ -135,7 +135,18 @@ import PediatricSection9 from "./pages/departments/pediatric/PediatricSection9.j
 import PediatricSection10 from "./pages/departments/pediatric/PediatricSection10.jsx";
 import MRIPage from "./pages/services/MRI/mri.jsx";
 import MriSection1 from "./pages/services/MRI/MriSection1.jsx";
+import MriSection2 from "./pages/services/MRI/MriSection2.jsx";
+import MriSection3 from "./pages/services/MRI/MriSection3.jsx";
+import MriSection4 from "./pages/services/MRI/MriSection4.jsx";
+import MriSection5 from "./pages/services/MRI/MriSection5.jsx";
+import MriSection6 from "./pages/services/MRI/MriSection6.jsx";
+import MriSection7 from "./pages/services/MRI/MriSection7.jsx";
+import MriSection8 from "./pages/services/MRI/MriSection8.jsx";
+import MriSection9 from "./pages/services/MRI/MriSection9.jsx";
+import MriSection10 from "./pages/services/MRI/MriSection10.jsx";
 
+
+import LaboPage from "./pages/services/LABO/labo.jsx";
 
 
 
@@ -156,6 +167,7 @@ function App() {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<BlogDetail />} />
           <Route path="/activity" element={<Activity />} />
+
           <Route path="/ophthalmology" element={<Ophthalmology />} />
           <Route path="/ophthalmology_section1" element={<OphthalmologySection1 />} />
           <Route path="/ophthalmology_section2" element={<OphthalmologySection2 />} />
@@ -167,6 +179,7 @@ function App() {
           <Route path="/ophthalmology_section8" element={<OphthalmologySection8 />} />
           <Route path="/ophthalmology_section9" element={<OphthalmologySection9 />} />
           <Route path="/ophthalmology_section10" element={<OphthalmologySection10 />} />
+
           <Route path="/dentistry" element={<Dentistry />} />
           <Route path="/dentistry_section1" element={<DentistrySection1 />} />
           <Route path="/dentistry_section2" element={<DentistrySection2 />} />
@@ -178,6 +191,7 @@ function App() {
           <Route path="/dentistry_section8" element={<DentistrySection8 />} />
           <Route path="/dentistry_section9" element={<DentistrySection9 />} />
           <Route path="/dentistry_section10" element={<DentistrySection10 />} />
+
           <Route path="/cardiology" element={<Cardiology />} />
           <Route path="/cardiology_section1" element={<CardiologySection1 />} />
           <Route path="/cardiology_section2" element={<CardiologySection2 />} />
@@ -189,6 +203,7 @@ function App() {
           <Route path="/cardiology_section8" element={<CardiologySection8 />} />
           <Route path="/cardiology_section9" element={<CardiologySection9 />} />
           <Route path="/cardiology_section10" element={<CardiologySection10 />} />
+
           <Route path="/gastrology" element={<Gastrology />} />
           <Route path="/gastrology_section1" element={<GastrologySection1 />} />
           <Route path="/gastrology_section2" element={<GastrologySection2 />} />
@@ -200,6 +215,7 @@ function App() {
           <Route path="/gastrology_section8" element={<GastrologySection8 />} />
           <Route path="/gastrology_section9" element={<GastrologySection9 />} />
           <Route path="/gastrology_section10" element={<GastrologySection10 />} />
+
           <Route path="/pulmonology" element={<Pulmology />} />
           <Route path="/pulmonology_section1" element={<PulmonologySection1 />} />
           <Route path="/pulmonology_section2" element={<PulmonologySection2 />} />
@@ -211,6 +227,7 @@ function App() {
           <Route path="/pulmonology_section8" element={<PulmonologySection8 />} />
           <Route path="/pulmonology_section9" element={<PulmonologySection9 />} />
           <Route path="/pulmonology_section10" element={<PulmonologySection10 />} />
+
           <Route path="/neurology" element={<Neurology />} />
           <Route path="/neurology_section1" element={<NeurologySection1 />} />
           <Route path="/neurology_section2" element={<NeurologySection2 />} />
@@ -222,6 +239,7 @@ function App() {
           <Route path="/neurology_section8" element={<NeurologySection8 />} />
           <Route path="/neurology_section9" element={<NeurologySection9 />} />
           <Route path="/neurology_section10" element={<NeurologySection10 />} />
+
           <Route path="/dermatology" element={<Dermatology />} />
           <Route path="/dermatology_section1" element={<DermatologySection1 />} />
           <Route path="/dermatology_section2" element={<DermatologySection2 />} />
@@ -233,6 +251,7 @@ function App() {
           <Route path="/dermatology_section8" element={<DermatologySection8 />} />
           <Route path="/dermatology_section9" element={<DermatologySection9 />} />
           <Route path="/dermatology_section10" element={<DermatologySection10 />} />
+
           <Route path="/obgy" element={<Obgy />} />
           <Route path="/obgy_section1" element={<ObgySection1 />} />
           <Route path="/obgy_section2" element={<ObgySection2 />} />
@@ -244,6 +263,7 @@ function App() {
           <Route path="/obgy_section8" element={<ObgySection8 />} />
           <Route path="/obgy_section9" element={<ObgySection9 />} />
           <Route path="/obgy_section10" element={<ObgySection10 />} />
+
           <Route path="/urology" element={<Urology />} />
           <Route path="/urology_section1" element={<UrologySection1 />} />
           <Route path="/urology_section2" element={<UrologySection2 />} />
@@ -255,6 +275,7 @@ function App() {
           <Route path="/urology_section8" element={<UrologySection8 />} />
           <Route path="/urology_section9" element={<UrologySection9 />} />
           <Route path="/urology_section10" element={<UrologySection10 />} />
+
           <Route path="/ent" element={<Ent />} />
           <Route path="/ent_section1" element={<EntSection1 />} />
           <Route path="/ent_section2" element={<EntSection2 />} />
@@ -266,6 +287,7 @@ function App() {
           <Route path="/ent_section8" element={<EntSection8 />} />
           <Route path="/ent_section9" element={<EntSection9 />} />
           <Route path="/ent_section10" element={<EntSection10 />} />
+
           <Route path="/pediatric" element={<Pediatric />} />
           <Route path="/pediatric_section1" element={<PediatricSection1 />} />
           <Route path="/pediatric_section2" element={<PediatricSection2 />} />
@@ -280,6 +302,18 @@ function App() {
 
           <Route path="/mri" element={<MRIPage/>} />
           <Route path="/mri_section1" element={<MriSection1/>} />
+          <Route path="/mri_section2" element={<MriSection2/>} />
+          <Route path="/mri_section3" element={<MriSection3/>} />
+          <Route path="/mri_section4" element={<MriSection4/>} />
+          <Route path="/mri_section5" element={<MriSection5/>} />
+          <Route path="/mri_section6" element={<MriSection6/>} />
+          <Route path="/mri_section7" element={<MriSection7/>} />
+          <Route path="/mri_section8" element={<MriSection8/>} />
+          <Route path="/mri_section9" element={<MriSection9/>} />
+          <Route path="/mri_section10" element={<MriSection10/>} />
+
+          <Route path="/labo" element={<LaboPage/>} />
+          <Route path="*" element={<h1>404 Not Found</h1>} />
      
       
          
