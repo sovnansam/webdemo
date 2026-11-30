@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import React, { useState, useEffect } from "react";
 import Footer from "../../../components/footer";
 import ScrollToTopButton from "../../../contexts/scrollTop";
 import { useLocation } from "react-router-dom";
@@ -13,11 +13,7 @@ const getFontClass = (language) => {
 };
 
 const LaboPage = () => {
-  const [blogs, setBlogs] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [fullImage, setFullImage] = useState(null);
-  const [expandedCardIndex, setExpandedCardIndex] = useState(null);
+
   const [currentLanguage, setCurrentLanguage] = useState("km");
   
   
@@ -38,14 +34,7 @@ const LaboPage = () => {
     }
   };
 
-  const handleLanguageChange = (lang) => {
-    
-    localStorage.setItem("preferredLanguage", lang);
-  
-    setCurrentLanguage(lang);
-
-    applyLanguageStyles(lang);
-  };
+ 
 
   useEffect(() => {
    
@@ -59,20 +48,6 @@ const LaboPage = () => {
     window.addEventListener('scroll', toggleVisibility);
 
 
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        await new Promise(r => setTimeout(r, 600));
-     
-        setBlogs([]); 
-      } catch (e) {
-        setError(e.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-    fetchData();
-
 
     const savedLanguage = localStorage.getItem("preferredLanguage") || 'km';
     setCurrentLanguage(savedLanguage);
@@ -85,7 +60,6 @@ const LaboPage = () => {
     };
   }, [location.pathname]); 
 
-  const fontClass = getFontClass(currentLanguage);
 
   return (
     <>
