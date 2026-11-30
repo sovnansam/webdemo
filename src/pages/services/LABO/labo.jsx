@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import Footer from "../../../components/footer";
 import ScrollToTopButton from "../../../contexts/scrollTop";
 import { useLocation } from "react-router-dom";
-import laboHero from "./labo_Hero";
+import laboHero from "./labo_hero";
 import laboService from "./labo_service";   
 
 // Font utility function
