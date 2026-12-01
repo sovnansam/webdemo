@@ -313,6 +313,7 @@ function App() {
           <Route path="/mri_section10" element={<MriSection10/>} />
 
           <Route path="/labo" element={<LaboPage/>} />
+
           <Route path="*" element={<h1>404 Not Found</h1>} />
      
       

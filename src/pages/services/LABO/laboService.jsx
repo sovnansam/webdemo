@@ -332,7 +332,7 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
     );
 };
 
-const laboService = ({ currentLanguage = 'km' }) => {
+const LaboService = ({ currentLanguage = 'km' }) => {
 
     const [services, setServices] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -806,4 +806,4 @@ const laboService = ({ currentLanguage = 'km' }) => {
     );
 };
 
-export default laboService;
+export default LaboService;

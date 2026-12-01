@@ -16,7 +16,7 @@ const getFontClass = (language) => {
     : "font-battambang english-font";
 };
 
-const laboHero = ({ currentLanguage = 'km' }) => {
+const LaboHero = ({ currentLanguage = 'km' }) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -157,4 +157,4 @@ const laboHero = ({ currentLanguage = 'km' }) => {
   );
 };
 
-export default laboHero;
+export default LaboHero;

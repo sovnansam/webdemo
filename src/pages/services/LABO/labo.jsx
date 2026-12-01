@@ -2,8 +2,8 @@ import React, { useState, useEffect } from "react";
 import Footer from "../../../components/footer";
 import ScrollToTopButton from "../../../contexts/scrollTop";
 import { useLocation } from "react-router-dom";
-import laboHero from "./labo_hero";
-import laboService from "./labo_service";   
+import LaboHero from "./laboHero";
+import LaboService from "./laboService";
 
 // Font utility function
 const getFontClass = (language) => {
@@ -63,8 +63,8 @@ const LaboPage = () => {
 
   return (
     <>
-   <laboHero currentLanguage={currentLanguage}/>
-   <laboService currentLanguage={currentLanguage} />
+   <LaboHero currentLanguage={currentLanguage}/>
+   <LaboService currentLanguage={currentLanguage} />
       <Footer currentLanguage={currentLanguage}/>
    
       <ScrollToTopButton isVisible={isVisible} />
