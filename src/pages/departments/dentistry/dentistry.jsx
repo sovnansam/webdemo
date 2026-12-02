@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import DentistryHero from "./dentistry_hero";
 import DentistryService from "./dentistry_service";
+import DentistryActivities from "./dentistry_activities";
 import DentistrySection1 from "./DentistrySection1";
 import DentistrySection2 from "./DentistrySection2";
 import DentistrySection3 from "./DentistrySection3";
@@ -121,6 +122,7 @@ const Dentistry = () => {
     <>
       <DentistryHero currentLanguage={currentLanguage} />
       <DentistryService currentLanguage={currentLanguage} />
+      <DentistryActivities currentLanguage={currentLanguage} />
 
       <Footer currentLanguage={currentLanguage}/>
       {/* Scroll to Top Button added here */}

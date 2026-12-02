@@ -68,9 +68,9 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
     const navigate = useNavigate();
 
     const isSelected =
-        sessionStorage.getItem("labo_service_last_selected") === String(index);
+        sessionStorage.getItem("laboratory_service_last_selected") === String(index);
     const sectionNumber = Math.min(index + 1, 10);
-    const sectionRoute = `/labo_section${sectionNumber}`;
+    const sectionRoute = `/laboratory_section${sectionNumber}`;
 
     // Title, SubTitle, Paragraph variables
     const title =
@@ -136,7 +136,7 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            id={`labo-service-item-${index}`}
+            id={`laboratory-service-item-${index}`}
             tabIndex={0}
             className={`relative group mb-24 lg:mb-32 last:mb-0 focus:outline-none rounded-3xl p-4 sm:p-6 transition-all duration-300 border ${isSelected
                     ? "bg-teal-50/40 border-teal-200/80 shadow-2xl shadow-teal-200/30"
@@ -149,8 +149,7 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center ${isEven ? "" : "lg:grid-flow-dense"
-                    }`}
+                className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center"
             >
                 {/* Laboratory Image Column */}
                 <motion.div
@@ -158,9 +157,10 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.7, delay: 0.2 }}
                     whileHover={{ scale: 1.015 }}
-                    className={`relative overflow-hidden rounded-2xl shadow-xl transition-shadow duration-500 ${isHovered ? "shadow-teal-300/40" : ""
-                        } aspect-video lg:aspect-auto lg:h-[300px] ${isEven ? "" : "lg:col-start-2"
-                        }`}
+                    className={`relative overflow-hidden rounded-2xl shadow-xl transition-shadow duration-500
+                        aspect-video lg:aspect-auto lg:h-[300px] order-1 min-w-0
+                        ${isHovered ? "shadow-teal-300/40" : ""}
+                        ${isEven ? "lg:order-1" : "lg:order-2"}`}
                 >
                     <div className="relative w-full h-full">
                         <motion.img
@@ -173,52 +173,7 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
                             loading="lazy"
                         />
 
-                        {/* Subtle clinical gradient overlay */}
-                        <motion.div
-                            initial={{ opacity: 0.75 }}
-                            animate={{ opacity: isHovered ? 0.95 : 0.75 }}
-                            transition={{ duration: 0.5 }}
-                            className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-slate-900/10 to-transparent"
-                        />
-
-                        {/* Lab Flask / Diagnostics Badge */}
-                        <motion.div
-                            initial={{ scale: 1, rotate: 0 }}
-                            animate={{
-                                scale: isHovered ? 1.08 : 1,
-                                rotate: isHovered ? 3 : 0,
-                            }}
-                            transition={{ duration: 0.5, type: "spring" }}
-                            className={`absolute top-5 ${isEven ? "right-5" : "left-5"
-                                } w-13 h-13 p-3 bg-white/95 backdrop-blur-sm rounded-2xl flex items-center justify-center ${isHovered
-                                    ? "shadow-xl shadow-teal-400/40 text-teal-600"
-                                    : "shadow-md text-teal-700"
-                                }`}
-                        >
-                            <svg
-                                className="w-7 h-7"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                            >
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={1.8}
-                                    d="M9 3h6m-5 0v6.293a1 1 0 01-.293.707l-4.414 4.414A2 2 0 004 15.828V18a3 3 0 003 3h10a3 3 0 003-3v-2.172a2 2 0 00-.586-1.414L15 10a1 1 0 01-.293-.707V3"
-                                />
-                            </svg>
-                        </motion.div>
-
-                        {/* Bottom Lab Tag */}
-                        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white/90 text-xs font-medium">
-                            <span className="px-2.5 py-1 rounded-md bg-slate-950/60 backdrop-blur-xs tracking-wide uppercase">
-                                {currentLanguage === "en" ? "Clinical Lab" : "មន្ទីរពិសោធន៍"}
-                            </span>
-                            <span className="px-2.5 py-1 rounded-md bg-teal-600/85 backdrop-blur-xs">
-                                {currentLanguage === "en" ? "Diagnostic Unit" : "ផ្នែកវិភាគ"}
-                            </span>
-                        </div>
+                       
                     </div>
                 </motion.div>
 
@@ -227,19 +182,9 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
                     initial={{ opacity: 0, x: isEven ? 20 : -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.7, delay: 0.3 }}
-                    className={isEven ? "lg:col-start-1 lg:row-start-1" : ""}
+                    className={`order-2 min-w-0 ${isEven ? "lg:order-2" : "lg:order-1"}`}
                 >
-                    {/* Category & Lab Pill */}
-                    <div className="flex flex-wrap items-center gap-2 mb-4">
-                        <span
-                            className={`px-3 py-1 text-xs font-semibold text-teal-800 bg-teal-100/90 border border-teal-200 rounded-full uppercase tracking-wider ${fontClass}`}
-                        >
-                            {service.category ||
-                                (currentLanguage === "en"
-                                    ? "Laboratory Tests"
-                                    : "ការធ្វើតេស្តមន្ទីរពិសោធន៍")}
-                        </span>
-                    </div>
+                  
 
                     {/* Title with Numbered Badge */}
                     <div className="flex items-center gap-3.5 mb-5">
@@ -313,7 +258,7 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
                                     whileTap={{ scale: 0.96 }}
                                     onClick={() => {
                                         sessionStorage.setItem(
-                                            "labo_service_last_selected",
+                                            "laboratory_service_last_selected",
                                             String(index)
                                         );
                                         navigate(sectionRoute);
@@ -321,8 +266,8 @@ const ServiceItem = ({ service, onClick, currentLanguage, index }) => {
                                     className={`px-6 py-3 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer ${fontClass}`}
                                 >
                                     {currentLanguage === "en"
-                                        ? "View Lab Details →"
-                                        : "មើលព័ត៌មានលម្អិតមន្ទីរពិសោធន៍ →"}
+                                        ? "View Details →"
+                                        : "មើលព័ត៌មានលម្អិត →"}
                                 </motion.button>
                             </div>
                         )}
@@ -422,12 +367,12 @@ const LaboService = ({ currentLanguage = 'km' }) => {
     useEffect(() => {
         if (!services || services.length === 0) return;
 
-        const raw = sessionStorage.getItem("mri_service_last_selected");
+        const raw = sessionStorage.getItem("laboratory_service_last_selected");
         if (raw == null) return;
         const idx = Number(raw);
         if (!Number.isFinite(idx) || idx < 0 || idx >= services.length) return;
 
-        const el = document.getElementById(`mri-service-item-${idx}`);
+        const el = document.getElementById(`laboratory-service-item-${idx}`);
         if (!el) return;
 
         requestAnimationFrame(() => {
@@ -523,15 +468,13 @@ const LaboService = ({ currentLanguage = 'km' }) => {
 
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight break-words">
           {currentLanguage === "en" ? "Precision Clinical" : "មន្ទីរពិសោធន៍"}
-          <span className="block text-teal-200 mt-1">
-            {currentLanguage === "en" ? "Laboratory" : "វិភាគវេជ្ជសាស្ត្រ"}
-          </span>
+          
         </h1>
 
         <p className="text-lg sm:text-xl lg:text-2xl mb-10 lg:mb-12 text-teal-50/90 max-w-2xl leading-relaxed break-words">
           {currentLanguage === "en"
             ? "Accurate hematology, biochemistry, immunology, and microbiology testing with rapid turnaround times and strict quality control."
-            : "ការធ្វើតេស្តឈាម ជីវគីមី ភាពស៊ាំ និងមីក្រូជីវសាស្ត្រយ៉ាងច្បាស់លាស់ ជាមួយលទ្ធផលរហ័ស និងការត្រួតពិនិត្យគុណភាពតឹងរ៉ឹង។"}
+            : "ការធ្វើតេស្តឈាម ជីវគីមី ភាពស៊ាំ និងមីក្រូជីវសាស្ត្រយ៉ាងច្បាស់លាស់ ជាមួយលទ្ធផលរហ័ស និងការត្រួតពិនិត្យគុណភាពយ៉ាងតឹងរ៉ឹង"}
         </p>
       </div>
 
@@ -726,12 +669,6 @@ const LaboService = ({ currentLanguage = 'km' }) => {
             {currentLanguage === "en" ? "ISO / QC Verified" : "គុណភាពស្តង់ដារ"}
           </div>
 
-          {/* Bottom badge */}
-          <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-slate-950/85 backdrop-blur-md rounded-full px-4 py-2 text-xs text-white whitespace-nowrap shadow-lg">
-            {currentLanguage === "en"
-              ? "Hematology • Biochemistry • Microbiology"
-              : "វិភាគឈាម • ជីវគីមី • មីក្រូជីវសាស្ត្រ"}
-          </div>
         </div>
       </div>
     </div>
@@ -775,15 +712,173 @@ const LaboService = ({ currentLanguage = 'km' }) => {
           : "សេវាកម្មមន្ទីរពិសោធន៍ឯកទេស"}
       </h2>
 
-      {/* Subtitle / Description */}
-      <p
-        className={`text-base md:text-lg text-slate-700 leading-relaxed max-w-6xl break-words ${fontClass}`}
-      >
-        {currentLanguage === "en"
-          ? "Our Clinical Laboratory provides comprehensive blood tests and diagnostic laboratory analysis using automated analyzers and strict quality control. We deliver accurate, timely results to support reliable medical diagnosis and treatment. The laboratory services we offer include:"
-          : "មន្ទីរពិសោធន៍វេជ្ជសាស្ត្ររបស់យើងផ្តល់សេវាធ្វើតេស្តឈាម និងការវិភាគមន្ទីរពិសោធន៍ពេញលេញ ដោយប្រើឧបករណ៍វិភាគស្វ័យប្រវត្តិ និងការត្រួតពិនិត្យគុណភាពយ៉ាងតឹងរ៉ឹង ដើម្បីផ្តល់លទ្ធផលត្រឹមត្រូវ និងរហ័សសម្រាប់ការវិនិច្ឆ័យ និងព្យាបាលជំងឺ។ សេវាកម្មមន្ទីរពិសោធន៍ដែលយើងផ្តល់ជូនរួមមាន៖"}
-      </p>
+     
+{/* Laboratory Introduction / Description */}
+<div className="relative mt-8 sm:mt-10">
 
+  {/* Decorative Vertical Timeline */}
+  <div
+    aria-hidden="true"
+    className="
+      hidden sm:block absolute
+      left-[23px] top-8 bottom-8 w-[2px]
+      bg-gradient-to-b
+      from-teal-400 via-teal-200 to-transparent
+    "
+  />
+
+  <ol className="relative space-y-4 sm:space-y-5 list-none m-0 p-0">
+
+    {[
+      {
+        en: "The medical laboratory and pathology department of the Khmer-Soviet Friendship Hospital was re-established in 1979 with material and technical support from the Soviet Union until 1999. The next step is to be under the control of the Cambodian side, which has a hospital director. Support from the Hospital Department, the Laboratory Office of the Ministry of Health.",
+
+        km: "មន្ទីរពិសោធន៍វេជ្ជសាស្ត្រ និងផ្នែកវិទ្យាសាស្ត្រនៃមន្ទីរពេទ្យមិត្តភាពខ្មែរ-សូវៀត ត្រូវបានបង្កើតឡើងវិញនៅឆ្នាំ ១៩៧៩ ជាមួយនឹងការគាំទ្រផ្នែកសម្ភារៈ និងបច្ចេកវិទ្យាពីសហភាពសូវៀត រហូតដល់ឆ្នាំ ១៩៩៩។ ជំហានបន្ទាប់គឺត្រូវបានគ្រប់គ្រងដោយភាគីកម្ពុជា ដែលមាននាយកមន្ទីរពេទ្យ។ ការគាំទ្រពីនាយកដ្ឋានមន្ទីរពេទ្យ ការិយាល័យមន្ទីរពិសោធន៍ នៃក្រសួងសុខាភិបាល។"
+      },
+      {
+        en: "This medical laboratory and pathology department has played a vital role in helping doctors treat patients accurately, reliably, and in a timely manner under the supervision and quality assessment of the Ministry of Health and development partners in and outside Cambodia.",
+
+        km: "មន្ទីរពិសោធន៍វេជ្ជសាស្ត្រ និងផ្នែកវិទ្យាសាស្ត្រនេះ បានមានតួនាទីសំខាន់ក្នុងការជួយឱ្យវេជ្ជបណ្ឌិតព្យាបាលអ្នកជំងឺយ៉ាងត្រឹមត្រូវ មានភាពទុកចិត្ត និងទាន់ពេលវេលា នៅក្រោមការត្រួតពិនិត្យ និងការវាយតម្លៃគុណភាពរបស់ក្រសួងសុខាភិបាល និងដៃគូអភិវឌ្ឍន៍នៅក្នុងនិងក្រៅប្រទេសកម្ពុជា។"
+      },
+      {
+        en: "This medical laboratory provides tests such as: hematology, chemistry, serology, immunology, immunology, microbiology, cytology and other tests related to medicine and/or disease monitoring to physicians, healthcare providers, and epidemiologists for the benefit of patients and the general public in Cambodia.",
+
+        km: "មន្ទីរពិសោធន៍វេជ្ជសាស្ត្រនេះផ្តល់នូវការធ្វើតេស្តដូចជា៖ វិទ្យាសាស្ត្រឈាម ជីវគីមី វិទ្យាសាស្ត្រស៊េរ៉ូឡូជី ភាពស៊ាំ ភាពស៊ាំ មីក្រូជីវសាស្ត្រ ស៊ីតូឡូជី និងការធ្វើតេស្តផ្សេងទៀតដែលទាក់ទងនឹងវេជ្ជសាស្ត្រ និង/ឬការត្រួតពិនិត្យជំងឺទៅឱ្យវេជ្ជបណ្ឌិត អ្នកផ្គត់ផ្គង់សុខាភិបាល និងអ្នកវិទ្យាសាស្ត្រអេពីឌីមីយ៉ូឡូសម្រាប់អត្ថប្រយោជន៍របស់អ្នកជំងឺ និងសាធារណៈជននៅប្រទេសកម្ពុជា។"
+      },
+      {
+        en: "The medical laboratory and pathology has adopted a quality management system in order to use its resources effectively. All employees are committed to a quality culture.",
+
+        km: "មន្ទីរពិសោធន៍វេជ្ជសាស្ត្រ និងផ្នែកវិទ្យាសាស្ត្របានអនុវត្តប្រព័ន្ធគ្រប់គ្រងគុណភាព ដើម្បីប្រើប្រាស់ធនធានរបស់ខ្លួនយ៉ាងមានប្រសិទ្ធភាព។ បុគ្គលិកទាំងអស់បានប្តេជ្ញាចិត្តចំពោះវប្បធម៌គុណភាព។"
+      },
+      {
+        en: "All employees share the responsibility for identifying non-conformities or opportunities for improvement and recording these cases so that corrective or preventive actions can be taken to ensure that the laboratory meets the needs of its customers.",
+
+        km: "បុគ្គលិកទាំងអស់ចែករំលែកការទទួលខុសត្រូវក្នុងការកំណត់ភាពមិនស្របតាមកម្រិត ឬឱកាសសម្រាប់ការកែលម្អ និងកំណត់ករណីទាំងនេះ ដើម្បីអាចអនុវត្តន៍សកម្មភាពកែប្រែ ឬការពារដើម្បីធានាថាមន្ទីរពិសោធន៍បំពេញតាមតម្រូវការរបស់អតិថិជន។"
+      }
+    ].map((item, index) => (
+
+      <motion.li
+        key={index}
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{
+          duration: 0.45,
+          delay: index * 0.06,
+          ease: "easeOut"
+        }}
+        className="
+          group relative
+          flex items-start
+          gap-3 sm:gap-5
+        "
+      >
+
+        {/* Number Badge */}
+        <div
+          aria-hidden="true"
+          className="
+            relative z-10
+            flex items-center justify-center
+            shrink-0
+            w-9 h-9 sm:w-12 sm:h-12
+            rounded-xl sm:rounded-2xl
+            bg-teal-50 text-teal-700
+            border border-teal-200
+            ring-4 ring-white
+            text-xs sm:text-sm font-bold
+            tabular-nums
+            transition-all duration-300
+            group-hover:bg-teal-600
+            group-hover:text-white
+            group-hover:border-teal-600
+            group-hover:shadow-lg
+            group-hover:shadow-teal-500/20
+            motion-safe:group-hover:scale-105
+            motion-reduce:transition-none
+          "
+        >
+          {String(index + 1).padStart(2, "0")}
+        </div>
+
+        {/* Description Card */}
+        <div className="
+          relative flex-1 min-w-0
+          overflow-hidden
+          rounded-xl sm:rounded-2xl
+          border border-slate-200
+          bg-white
+          px-4 py-4 sm:px-6 sm:py-5
+          shadow-sm
+          transition-all duration-300 ease-out
+          group-hover:bg-teal-50/50
+          group-hover:border-teal-200
+          group-hover:shadow-lg
+          group-hover:shadow-teal-900/5
+          motion-safe:group-hover:translate-x-1
+          motion-reduce:transition-none
+        ">
+
+          {/* Animated Left Accent */}
+          <div
+            aria-hidden="true"
+            className="
+              absolute left-0 top-4 bottom-4
+              w-[3px] rounded-r-full
+              bg-gradient-to-b
+              from-teal-500 to-cyan-500
+              opacity-0
+              group-hover:opacity-100
+              transition-opacity duration-300
+              motion-reduce:transition-none
+            "
+          />
+
+          {/* Decorative Background Glow */}
+          <div
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute -top-16 -right-16
+              w-32 h-32 rounded-full
+              bg-teal-200/30 blur-3xl
+              opacity-0
+              group-hover:opacity-100
+              transition-opacity duration-500
+              motion-reduce:transition-none
+            "
+          />
+
+          {/* Original Description */}
+          <p
+            className={`
+              relative z-10
+              text-base md:text-lg
+              font-normal
+              text-slate-700
+              group-hover:text-slate-900
+              break-words
+              transition-colors duration-300
+              ${currentLanguage === "en"
+                ? "leading-relaxed"
+                : "leading-loose"}
+              ${fontClass}
+            `}
+          >
+            {currentLanguage === "en"
+              ? item.en
+              : item.km}
+          </p>
+
+        </div>
+      </motion.li>
+
+    ))}
+
+  </ol>
+</div>
+
+       
       {/* Accent line - Left-aligned */}
       <div className="h-1 w-44 sm:w-52 bg-gradient-to-r from-teal-500 to-cyan-600 mt-6 rounded-full" />
     </div>

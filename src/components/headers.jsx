@@ -162,7 +162,7 @@ const Header = () => {
       ],
       surgical: [
         //{ name: "General Surgery", href: "#surgery" },
-        { name: "Orthopedics", href: "#orthopedics" },
+        { name: "Orthopedics", href: "/orthopedics" },
         //{ name: "Neurosurgery", href: "#neurosurgery" },
         { name: "Dentistry", href: "/dentistry" },
         //{ name: "Urology", href: "/urology" },
@@ -183,16 +183,16 @@ const Header = () => {
     },
     km: {
       clinical: [
-        { name: "ជំងឺបេះដូង និង​ ព្យាបាលជំងឺមនុស្សចាស់", href: "/cardiology" },
-        { name: "ផ្នែកប្រព័ន្ធរំលាយអាហារ", href: "/gastrology" },
+        { name: "ផ្នែកព្យាបាលជំងឺបេះដូង និងជំងឺមនុស្សចាស់", href: "/cardiology" },
+        { name: "ផ្នែកជំងឺប្រព័ន្ធរំលាយអាហារ", href: "/gastrology" },
        // { name: "មជ្ឈមណ្ឌលឯកទេសជំងឺសួត", href: "/pulmonology" },
-       // { name: "ប្រព័ន្ធប្រសាទ", href: "/neurology" },
+       // { name: "ផ្នែកជំងឺប្រព័ន្ធសរសៃប្រសាទ", href: "/neurology" },
        // { name: "ផ្នែកសើស្បែកនិងកាមរោគ", href: "/dermatology" },
        // { name: "ជំងឺមហារីក", href: "/oncology" },
       ],
       surgical: [
       //  { name: "ផ្នែកវះកាត់ទូទៅ", href: "#surgery" },
-        { name: "ផ្នែកវះកាត់ឆ្អឹងបាក់បែកនិងសន្លាក់", href: "#orthopedics" },
+        { name: "ផ្នែកវះកាត់ឆ្អឹងបាក់បែកនិងសន្លាក់", href: "/orthopedics" },
        // { name: "ផ្នែកវះកាត់ប្រព័ន្ធប្រសាទ​ និង​ ខួរក្បាល",   href: "#neurosurgery",},
         { name: "ផ្នែកវះកាត់មុខ-មាត់-ថ្គាម និងទន្តសាស្រ្ត", href: "/dentistry"},
         //{ name: "ផ្នែកវះកាត់តម្រងនោម", href: "/urology" },
@@ -217,22 +217,22 @@ const Header = () => {
   const medicalServices = {
     en: [
       { name: "MRI Scan", href: "/mri" },
-      { name: "X-Ray", href: "#xray" },
-      { name: "CT Scan", href: "#ctscan" },
-     {name: "Mammography", href: "#mammography"},
-      { name: "Ultrasound", href: "#ultrasound" },
-      { name: "C-Arm Machine", href: "#c-arm" },
-       { name: "Laboratory Tests", href: "/labo" },
+      //{ name: "X-Ray", href: "#xray" },
+      //{ name: "CT Scan", href: "#ctscan" },
+     //{name: "Mammography", href: "#mammography"},
+      //{ name: "Ultrasound", href: "#ultrasound" },
+      //{ name: "C-Arm Machine", href: "#c-arm" },
+       { name: "Laboratory Tests", href: "/laboratory" },
 
     ],
     km: [
       { name: "ថ្នាំងរូបភាពដោយម៉ាញេទិក", href: "/mri" },
-      { name: "អេក្រុង", href: "#xray" },
-      { name: "ជកតាស្គេន", href: "#ctscan" },
-      { name: "ម៉ាម៉ូក្រាប់", href: "#mammography" },
-      { name: "អ៊ុលត្រាសោន", href: "#ultrasound" },
-      { name: "ម៉ាស៊ីន C-Arm", href: "#c-arm" },
-      { name: "មន្ទីរពិសោធន៍", href: "/labo" },
+      //{ name: "អេក្រុង", href: "#xray" },
+      //{ name: "ជកតាស្គេន", href: "#ctscan" },
+      //{ name: "ម៉ាម៉ូក្រាប់", href: "#mammography" },
+      //{ name: "អ៊ុលត្រាសោន", href: "#ultrasound" },
+      //{ name: "ម៉ាស៊ីន C-Arm", href: "#c-arm" },
+      { name: "មន្ទីរពិសោធន៍", href: "/laboratory" },
     ],
   };
 
@@ -390,7 +390,7 @@ const Header = () => {
 
               {/* Enhanced Dropdown Menu */}
               <div
-                className={`absolute top-full transform -translate-x-1/2 mt-2 w-[1050px] bg-white rounded-xl shadow-2xl border border-gray-200 transition-all duration-300 ${
+                className={`absolute top-full transform -translate-x-1/2 mt-2 w-[1090px] bg-white rounded-xl shadow-2xl border border-gray-200 transition-all duration-300 ${
                   activeDropdown === "departments"
                     ? "opacity-100 visible translate-y-0"
                     : "opacity-0 invisible -translate-y-2"

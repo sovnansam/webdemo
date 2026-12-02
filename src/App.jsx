@@ -147,6 +147,19 @@ import MriSection10 from "./pages/services/MRI/MriSection10.jsx";
 
 
 import LaboPage from "./pages/services/LABO/labo.jsx";
+import LaboSection1 from "./pages/services/LABO/laboSection1.jsx";
+import LaboSection2 from "./pages/services/LABO/laboSection2.jsx";
+import LaboSection3 from "./pages/services/LABO/laboSection3.jsx";
+import LaboSection4 from "./pages/services/LABO/laboSection4.jsx";
+import LaboSection5 from "./pages/services/LABO/laboSection5.jsx";
+import LaboSection6 from "./pages/services/LABO/laboSection6.jsx";
+import LaboSection7 from "./pages/services/LABO/laboSection7.jsx";
+import LaboSection8 from "./pages/services/LABO/laboSection8.jsx";
+import LaboSection9 from "./pages/services/LABO/laboSection9.jsx";
+import LaboSection10 from "./pages/services/LABO/laboSection10.jsx";
+
+import Orthopedics from "./pages/departments/orthopedics/orthopedics.jsx";
+
 
 
 
@@ -312,7 +325,19 @@ function App() {
           <Route path="/mri_section9" element={<MriSection9/>} />
           <Route path="/mri_section10" element={<MriSection10/>} />
 
-          <Route path="/labo" element={<LaboPage/>} />
+          <Route path="/laboratory" element={<LaboPage/>} />
+          <Route path="/labo_section1" element={<LaboSection1/>} />
+          <Route path="/labo_section2" element={<LaboSection2/>} />
+          <Route path="/labo_section3" element={<LaboSection3/>} />
+          <Route path="/labo_section4" element={<LaboSection4/>} />
+          <Route path="/labo_section5" element={<LaboSection5/>} />
+          <Route path="/labo_section6" element={<LaboSection6/>} />
+          <Route path="/labo_section7" element={<LaboSection7/>} />
+          <Route path="/labo_section8" element={<LaboSection8/>} />
+          <Route path="/labo_section9" element={<LaboSection9/>} />
+          <Route path="/labo_section10" element={<LaboSection10/>} />
+          
+          <Route path="/orthopedics" element={<Orthopedics />} />
 
           <Route path="*" element={<h1>404 Not Found</h1>} />
      

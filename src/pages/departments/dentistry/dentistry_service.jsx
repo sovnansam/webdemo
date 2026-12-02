@@ -12,7 +12,7 @@ const API_URL = "API/departments/dentistry/dentistry_service.php";
 const getImageUrl = (imagePath) => {
   if (!imagePath || imagePath === "null" || imagePath === "undefined") {
     // Default fallback image
-    return "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80";
+    return "https://placehold.co/800x600/EFF6FF/1E40AF/png?text=KSFH%5CnImage+Not+Available";
   }
   if (imagePath.startsWith("http")) return imagePath;
   if (imagePath.startsWith("/")) return imagePath.substring(1);
@@ -551,45 +551,114 @@ const DentistryService = ({ currentLanguage }) => {
       {/* Services Section */}
       <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 py-16 md:py-28">
         {/* Section Header */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {" "}
-          {/* Ensure padding/max-width is here or in the parent */}
-          {/* Section Header - Left Aligned within the container */}   {" "}
-          <div className="mb-16 md:mb-20 max-w-6xl">
-                   {" "}
-            <div className="inline-block mb-3">
-              {/* Tagline/Category */}
-              <p
-                className={`text-sm font-semibold uppercase tracking-widest text-blue-600 ${fontClass}`}
-              >
-                {currentLanguage === "en" ? "Our Expertise" : "ជំនាញរបស់យើង"}
-              </p>
-            </div>
-                   {" "}
-            <h2
-              className={`text-xl md:text-3xl font-extrabold text-gray-900 mb-6 leading-tight ${fontClass} `}
-            >
-                       {" "}
-              {currentLanguage === "en"
-                ? "Specialized Services"
-                : "សេវ៉ាកម្មឯកទេស"}
-                     {" "}
-            </h2>
-            {/* Subtitle/Description - Max width set for readability */}       {" "}
-            <p
-              className={`text-md md:text-lg text-gray-700 leading-relaxed ${fontClass}`}
-            >
-                       {" "}
-              {currentLanguage === "en"
-                ? "The Dentistry Department located in Khmer-Soviet Friendship Hospital, provides a wide range of services for dental conditions, from routine check-ups to advanced surgical treatments. Our comprehensive dentistry services include:."
-                : "នាយកដ្ឋានជំងឺធ្មេញ មានទីតាំងនៅក្នុងមន្ទីរពេទ្យមិត្តភាពខ្មែរ-សូវៀត ផ្តល់សេវាកម្មយ៉ាងទូលំទូលាយសម្រាប់ជំងឺធ្មេញ តាំងពីការពិនិត្យធម្មតា ដល់ការព្យាបាលតាមរយៈការវះកាត់កម្រិតខ្ពស់។ សេវាកម្មជំងឺធ្មេញទូលំទូលាយរបស់យើងរួមមាន:"}
-                     {" "}
-            </p>
-                    {/* Accent line - Now left-aligned */}       {" "}
-            <div className="h-1 w-50 bg-gradient-to-r from-blue-500 to-blue-700 mt-6 rounded-full"></div>
-               {" "}
-          </div>
-        </div>
+        
+<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+  <div className="mb-12 md:mb-16 max-w-6xl">
+
+    {/* Tagline */}
+    <p className={`
+      text-sm font-semibold uppercase
+      tracking-widest text-blue-600 mb-3
+      ${fontClass}
+    `}>
+      {currentLanguage === "en"
+        ? "Our Expertise"
+        : "ជំនាញរបស់យើង"}
+    </p>
+
+    {/* Section Title */}
+    <h2 className={`
+      text-xl sm:text-2xl md:text-3xl
+      font-extrabold text-slate-900
+      leading-relaxed mb-4
+      ${fontClass}
+    `}>
+      {currentLanguage === "en"
+        ? "Specialized Services"
+        : "សេវាកម្មរបស់យើង៖"}
+    </h2>
+
+    {/* Accent Line */}
+    <div className="
+      h-1 w-16 mb-7 rounded-full
+      bg-gradient-to-r
+      from-blue-600 to-teal-500
+    " />
+
+    {/* Service Description Points */}
+    <ul className="space-y-5 sm:space-y-6 list-none p-0">
+
+      {[
+        {
+          en: "We provide various maxillofacial and dental services for people many years ago: We have our surgeons with experiences, graduate from different countries.",
+
+          km: "យើងផ្តល់សេវាកម្មវះកាត់មុខមាត់ ឆ្អឹងថ្គាមនិងជំងឺមាត់ធ្មេញ ដល់ប្រជាពលរដ្ឋ ជាច្រើនឆ្នាំមកហើយ: យើងមានគ្រូពេទ្យវះកាត់ ជាមួយនឹងបទពិសោធន៍ច្រើនឆ្នាំ, បញ្ចប់ការសិក្សាពីក្រៅប្រទេសផ្សេងគ្នា។"
+        },
+        {
+          en: "24/7 services provided include emergency cases, all kind of facial trauma, dental consultation and treatment and surgery.",
+
+          km: "សេវាកម្ម ២៤ម៉ោង ក្នុង មួយសប្តាហ៍ ដែលផ្តល់ជូនរួមមាន ករណីសង្គ្រោះបន្ទាន់ របួសមុខគ្រប់ប្រភេទ ការប្រឹក្សា និងការព្យាបាលធ្មេញ និងការវះកាត់។"
+        },
+        {
+          en: "To maintain and continue to improve the quality of care, various collaborations and cooperation have been actively promoted, especially with team from Germany, Singapore, Canada, through more than 3 missions a year for experience sharing and exchange.",
+
+          km: "ដើម្បីរក្សា និងបន្តធ្វើឱ្យប្រសើរឡើងនូវគុណភាពនៃការថែទាំ ការសហការ និងកិច្ចសហប្រតិបត្តិការផ្សេងៗត្រូវបានលើកកម្ពស់យ៉ាងសកម្ម ជាពិសេសជាមួយនឹងក្រុមមកពីប្រទេសអាល្លឺម៉ង់ សិង្ហបុរី កាណាដា តាមរយៈបេសកកម្មច្រើនជាង 3 ក្នុងមួយឆ្នាំសម្រាប់ ការចែករំលែកបទពិសោធន៍គ្នាទៅវិញទៅមក។"
+        }
+
+      ].map((item, index) => (
+
+        <li
+          key={index}
+          className="
+            group flex items-start
+            gap-3 sm:gap-4
+          "
+        >
+
+          {/* Animated Bullet Point */}
+          <span
+            aria-hidden="true"
+            className="
+              shrink-0
+              w-2 h-2 sm:w-2.5 sm:h-2.5
+              mt-[10px]
+              rounded-full
+              bg-gradient-to-br
+              from-blue-600 to-teal-500
+              ring-4 ring-blue-50
+              group-hover:ring-teal-100
+              motion-safe:group-hover:scale-125
+              transition-all duration-300
+              motion-reduce:transition-none
+            "
+          />
+
+          {/* Description Text */}
+          <p className={`
+            flex-1 min-w-0
+            text-base md:text-lg
+            font-normal text-slate-700
+            group-hover:text-slate-900
+            leading-[1.9] break-words
+            transition-colors duration-300
+            ${fontClass}
+          `}>
+            {currentLanguage === "en"
+              ? item.en
+              : item.km}
+          </p>
+
+        </li>
+
+      ))}
+
+    </ul>
+
+  </div>
+
+</div>
+
         {/* Services List */}
         <div className="space-y-32">
           {" "}

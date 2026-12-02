@@ -341,128 +341,261 @@ const CompactImageSlideshow = ({ currentLanguage }) => {
 // 3. OPERATING HOURS COMPONENT (Compact)
 // ==========================================
 
+
 const OperatingHours = ({ currentLanguage }) => {
   const fontClass = getFontClass(currentLanguage);
 
+  // Language-specific content
   const content = {
     en: {
       quickStart: "Operating Hours",
       schedule: {
-        opd: {
-          label: "OPD",
-          days: "Monday - Friday",
-          hours: "7:35 AM - 5:00 PM",
+        label: "OPD & IPD",
+        hours: "24/7",
+        days: "24 Hours / 7 Days",
+        contact: {
+          label: "Contact:",
+          number: "+ (855) 78 494 818",
         },
-        ipd: { label: "IPD", days: "24h / 7 Days" },
-        therapy: {label: "Therapy", days: "Monday - Friday",
-          hours: "7:35 AM - 5:00 PM",},
-        contact: { label: "Contact:", number: " + (855) 76 800 5808" },
       },
     },
+
     km: {
       quickStart: "ពេលវេលាធ្វើការ",
       schedule: {
-        opd: {
-          label: "OPD",
-          days: "ថ្ងៃច័ន្ទ - ថ្ងៃសុក្រ",
-          hours: "៧:៣៥ ព្រឹក - ៥:០០ ល្ងាច",
+        label: "OPD & IPD",
+        hours: "២៤/៧",
+        days: "២៤ម៉ោង / ៧ថ្ងៃ",
+        contact: {
+          label: "ទំនាក់ទំនង៖",
+          number: "+(៨៥៥) ៧៨​ ៤៩៤​ ៨១៨",
         },
-        ipd: { label: "IPD", days: "២៤ម៉ោង / ៧ថ្ងៃ" },
-       therapy: {
-          label: "ការព្យាបាលដោយកាំរស្មី",
-          days: "ថ្ងៃច័ន្ទ - ថ្ងៃសុក្រ",
-          hours: "៧:៣៥ ព្រឹក - ៥:០០ ល្ងាច",
-        },
-        contact: { label: "ទំនាក់ទំនង៖", number: " +(៨៥៥) ៧៦​ ៨០០ ៥៨០៨" },
       },
     },
   };
 
   const langContent = content[currentLanguage] || content.en;
+  const { schedule } = langContent;
+
+  // Support English and Khmer telephone numbers
+  const phoneNumber = String(schedule.contact.number)
+    .replace(/[០-៩]/g, (digit) =>
+      String(digit.charCodeAt(0) - 0x17e0)
+    )
+    .replace(/[^\d+]/g, "");
 
   return (
-    <div className="bg-gradient-to-r from-gray-50 to-gray-100 rounded-3xl p-6 border border-gray-200 shadow-xl h-full flex flex-col">
-      <div className="flex items-center justify-between">
-        <h3
-          className={`text-xl md:text-lg font-bold text-gray-900 ${fontClass}`}
-        >
-          {langContent.quickStart}
-        </h3>
-        <div className="w-10 h-10 -mt-20 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center shadow-md">
-          <svg
-            className="w-5 h-5 text-white"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-            />
-          </svg>
-        </div>
+    <div
+      className="
+        relative isolate
+        h-full min-w-0
+        rounded-3xl
+        bg-gradient-to-br
+        from-teal-100/80
+        via-slate-50
+        to-cyan-100/80
+      "
+    >
+
+      {/* Decorative Glass Background */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute inset-0
+          overflow-hidden rounded-3xl
+        "
+      >
+        <div className="
+          absolute -top-16 -right-16
+          w-48 h-48 rounded-full
+          bg-cyan-300/40 blur-3xl
+        " />
+
+        <div className="
+          absolute -bottom-16 -left-16
+          w-56 h-56 rounded-full
+          bg-teal-300/40 blur-3xl
+        " />
       </div>
 
-      <div className="space-y-4 flex-grow">
-        {[
-          {
-            ...langContent.schedule.opd,
-            icon: "🏥",
-            color: "from-blue-500 to-blue-600",
-          },
-          {
-            ...langContent.schedule.ipd,
-            icon: "🛏️",
-            color: "from-green-500 to-green-600",
-          },
-          {
-            ...langContent.schedule.therapy,
-            icon: "🚨",
-            color: "from-red-500 to-red-600",
-          },
-        ].map((item, index) => (
+      {/* Main Glass Card */}
+      <div
+        className="
+          group relative overflow-hidden
+          h-full flex flex-col
+          rounded-3xl
+          border border-white/90
+          bg-white/70
+          backdrop-blur-2xl
+          p-5 sm:p-6 lg:p-7
+          shadow-[0_8px_32px_rgba(15,118,110,0.08)]
+          hover:bg-white/85
+          hover:shadow-[0_15px_40px_rgba(15,118,110,0.15)]
+          transition-all duration-500
+          motion-safe:hover:-translate-y-1
+          motion-reduce:transition-none
+        "
+      >
+
+        {/* Glass Reflection */}
+        <div
+          aria-hidden="true"
+          className="
+            pointer-events-none
+            absolute top-0 inset-x-0 h-px
+            bg-gradient-to-r
+            from-transparent via-white to-transparent
+          "
+        />
+
+        {/* Card Heading */}
+        <div>
+
+          <h3
+            className={`
+              text-xl sm:text-2xl
+              font-bold
+              text-slate-900
+              leading-relaxed
+              ${fontClass}
+            `}
+          >
+            {langContent.quickStart}
+          </h3>
+
+          {/* Animated Accent Line */}
           <div
-            key={index}
-            className="flex items-center justify-between p-4 bg-white rounded-xl border border-gray-200 hover:border-gray-300 transition-all"
-          >
-            <div className="flex items-center gap-3">
-              <div
-                className={`w-7 h-7 rounded-lg bg-gradient-to-r ${item.color} flex items-center justify-center`}
-              >
-                <span className="text-lg">{item.icon}</span>
-              </div>
-              <div>
-                <div className={`font-semibold text-gray-900 ${fontClass}`}>
-                  {item.label}
-                </div>
-                <div className={`text-sm text-gray-600 ${fontClass}`}>
-                  {item.days}
-                </div>
-                {/* Hours moved here, under days */}
-                {item.hours && (
-                  <div
-                    className={`text-xs font-medium text-gray-700 mt-1 ${fontClass}`}
-                  >
-                    {item.hours}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        ))}
+            aria-hidden="true"
+            className="
+              mt-3 h-[3px] w-12
+              rounded-full
+              bg-gradient-to-r
+              from-teal-600 to-cyan-400
+              group-hover:w-24
+              transition-all duration-500
+              motion-reduce:transition-none
+            "
+          />
 
-        {/* Contact Info - Compact */}
-        <div className="pt-4 border-t border-gray-300/50 mt-4">
-          <div className={`font-semibold text-sm text-gray-900 ${fontClass}`}>
-            {langContent.schedule.contact.label}
+        </div>
+
+        {/* ========================== */}
+        {/* COMBINED OPD & IPD         */}
+        {/* ========================== */}
+
+        <div
+          className="
+            flex-grow flex flex-col
+            items-center justify-center
+            text-center
+            py-8 sm:py-10
+          "
+        >
+
+          {/* Department Label */}
+          <h4
+            className={`
+              text-base sm:text-lg
+              font-bold
+              tracking-widest
+              text-teal-700
+              ${fontClass}
+            `}
+          >
+            {schedule.label}
+          </h4>
+
+          {/* Large 24/7 Typography */}
+          <div
+            className={`
+              mt-3
+              text-2xl sm:text-2xl xl:text-3xl
+              font-extrabold
+              leading-[1.2]
+              tracking-tight
+              tabular-nums
+              text-teal-900
+              motion-safe:group-hover:scale-105
+              transition-transform duration-500
+              motion-reduce:transition-none
+              ${fontClass}
+            `}
+          >
+            {schedule.hours}
           </div>
+
+          {/* Schedule Description */}
+          <p
+            className={`
+              mt-3
+              text-sm sm:text-base
+              font-medium
+              text-slate-700
+              leading-relaxed
+              ${fontClass}
+            `}
+          >
+            {schedule.days}
+          </p>
+
         </div>
-        <div className="mt-2 text-sm font-medium text-gray-800">
-          {langContent.schedule.contact.number}
+
+        {/* ========================== */}
+        {/* CONTACT INFORMATION        */}
+        {/* ========================== */}
+
+        <div
+          className="
+            mt-auto pt-5
+            border-t border-teal-900/10
+            text-center
+          "
+        >
+
+          {/* Contact Label */}
+          <p
+            className={`
+              text-sm
+              font-medium
+              text-slate-600
+              mb-2
+              leading-relaxed
+              ${fontClass}
+            `}
+          >
+            {schedule.contact.label}
+          </p>
+
+          {/* Click-to-call Number */}
+          <a
+            href={`tel:${phoneNumber}`}
+            className={`
+              inline-block
+              text-lg sm:text-xl
+              font-bold
+              text-teal-800
+              hover:text-cyan-700
+              hover:underline
+              underline-offset-4
+              leading-relaxed
+              tabular-nums
+              break-words
+              cursor-pointer
+              transition-colors duration-300
+              focus-visible:outline-none
+              focus-visible:ring-2
+              focus-visible:ring-teal-500
+              rounded-sm
+              ${fontClass}
+            `}
+          >
+            {schedule.contact.number}
+          </a>
+
         </div>
+
       </div>
+
     </div>
   );
 };
@@ -478,15 +611,28 @@ const DentistryHero = ({ currentLanguage, onLanguageChange }) => {
   const heroContent = {
     en: {
       title: "Department Of ",
-      titleHighlight: "Dentistry",
+      titleHighlight: " Oral Maxillofacial Surgery and Dentistry",
       description:
-        "Our Dentistry Department is dedicated to providing comprehensive dental care with a patient-centered approach. We specialize in diagnosing and treating dental conditions, utilizing advanced medical technologies and evidence-based therapies.",
+        "Department of Oral Maxillofacial Surgery and Dentistry typically provides a wide range of services related to the dental diagnosis, surgical treatment, and management of various conditions affecting the mouth, jaws, face, neck, facial traumatize, oral cancer, tumor on the oral cavity, etc.",
+      description2:
+        "Department of Oral Maxillofacial Surgery and Dentistry comprises a strong team of doctors from subspecialties to treat all types of dental disease: They were all trained at over sea [Thailand, South Korea, Taiwan, United Kingdom, American].", 
+        description3:
+        "Provides the best facilities and services to your patients with 18 beds of patients room, 01 VIP room, 08 dental chair, X-Ray room, Dentistry room, Consultations rooms, Implant Room etc",
+        description4:
+        "Human resource and Education: With University of Health Science (UHS), Institute of Health Science by RCAF, Norton University (NU), Université Laval in Quebec (Canada), Dental Students have been trained every year in our specialized facilities.",
     },
+    
     km: {
       title: "ផ្នែក",
-      titleHighlight: "ជំងឺធ្មេញ",
+      titleHighlight: " វះកាត់មុខមាត់-ឆ្អឹងថ្គាម និងជំងឺមាត់ធ្មេញ",
       description:
-        "នាយកដ្ឋានជំងឺធ្មេញរបស់យើងប្ដេជ្ញាផ្ដល់ការថែទាំធ្មេញដ៏ទូលំទូលាយជាមួយនឹងវិធីសាស្រ្តផ្តោតលើអ្នកជំងឺ។ យើងមានជំនាញក្នុងការធ្វើរោគវិនិច្ឆ័យ និងព្យាបាលជំងឺធ្មេញ ដោយប្រើប្រាស់បច្ចេកវិទ្យាវេជ្ជសាស្ត្រទំនើប និងការព្យាបាលដែលមានមូលដ្ឋានលើភស្តុតាង។",
+        "ផ្នែកវះកាត់មុខមាត់ ឆ្អឹងថ្គាម និងជំងឺមាត់ធ្មេញ ជាធម្មតាបានផ្តល់នូវសេវាកម្មជាច្រើនដែលទាក់ទងនឹងការធ្វើ រោគវិនិច្ឆ័យជំងឺមាត់ធ្មេញ ការព្យាបាលវះកាត់ និងបច្ចេកទេសព្យាបាលផ្សេងៗដែលប៉ះពាល់ដល់មាត់ធ្មេញ ឆ្អឹងថ្គាម មុខ ក របួសផ្ទៃមុខ មហារីកមាត់ ដុំសាច់នៅក្នុងមាត់ជាដើម។ ល។",
+        description2:
+        "ផ្នែកវះកាត់មុខមាត់ ឆ្អឹងថ្គាម និងជំងឺមាត់ធ្មេញ មានក្រុមទន្តបណ្ឌិត ជំនាញ និងបានបញ្ចប់កម្មសិក្សាពីក្រៅប្រទេស៖ គ្រូពេទ្យព្យាបាលទាំងអស់ត្រូវបានបណ្តុះបណ្តាលនៅ [ប្រទេសថៃ កូរ៉េខាងត្បូង តៃវ៉ាន់ ចក្រភពអង់គ្លេស អាមេរិក]",
+        description3:
+        "មានគ្រឿងបរិក្ខារ និងសេវាកម្មដ៏ល្អ ទំនើបបំផុត ដើម្បីផ្តល់ការព្យាបាលដល់អ្នកជំងឺ ជាមួយនឹងគ្រែអ្នកជំងឺ ១៨ បន្ទប់, បន្ទប់ VIP ១បន្ទប់ កៅអីធ្មេញសម្រាប់ព្យាបាលចំនួន០៨គ្រឿង, បន្ទប់ថតរូបភាពទន្តសាស្រ្ត, បន្ទប់ព្យាបាលធ្មេញ, បន្ទប់ពិគ្រោះជំងឺ, និងបន្ទប់ដាំបង្គោលក្នុងឆ្អឹង ជាដើម",
+        description4:
+        "ធនធានមនុស្ស និងការអប់រំ៖ ជាមួយសាកលវិទ្យាល័យវិទ្យាសាស្ត្រសុខាភិបាល (UHS), វិទ្យាស្ថានវិទ្យាសាស្ត្រសុខាភិបាលដោយ RCAF, សាកលវិទ្យាល័យន័រតុន (NU), សាកលវិទ្យាល័យ Laval ក្នុងទីក្រុងកេបិច (កាណាដា), និស្សិតទន្តសាស្ត្រត្រូវបានបណ្តុះបណ្តាលជារៀងរាល់ឆ្នាំនៅក្នុងកន្លែងឯកទេសរបស់យើង",
     },
   };
 
@@ -543,6 +689,40 @@ const DentistryHero = ({ currentLanguage, onLanguageChange }) => {
                   className={`text-md lg:text-lg md:text-lg text-gray-700 leading-relaxed ${fontClass} pl-8`}
                 >
                   {langContent.description}
+                  
+                </p>
+              </div>
+            </div>
+            <div className="space-y-8 mt-6">
+              <div className="relative">
+                <span className="absolute left-3">•</span>
+                <p
+                  className={`text-md lg:text-lg md:text-lg text-gray-700 leading-relaxed ${fontClass} pl-8`}
+                >
+                  {langContent.description2}
+                  
+                </p>
+              </div>
+            </div>
+            <div className="space-y-8 mt-6">
+              <div className="relative">
+                <span className="absolute left-3">•</span>
+                <p
+                  className={`text-md lg:text-lg md:text-lg text-gray-700 leading-relaxed ${fontClass} pl-8`}
+                >
+                  {langContent.description3}
+                  
+                </p>
+              </div>
+            </div>
+            <div className="space-y-8 mt-6">
+              <div className="relative">
+                <span className="absolute left-3">•</span>
+                <p
+                  className={`text-md lg:text-lg md:text-lg text-gray-700 leading-relaxed ${fontClass} pl-8`}
+                >
+                  {langContent.description4}
+                  
                 </p>
               </div>
             </div>
